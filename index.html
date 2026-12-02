@@ -77,7 +77,10 @@ if(ready){firebase.initializeApp(FB);db=firebase.database()}
 
 function listen(c){
   code=c;ref=db.ref("rooms/"+c);ls("bk_code",c);
-  ref.on("value",s=>{R=s.val();if(!R){leave();err="Xona topilmadi yoki o‘chirilgan.";render();return}render()});
+  ref.on("value",s=>{R=s.val();
+    if(!R){leave();err="Xona topilmadi yoki o‘chirilgan.";render();return}
+    if(R.phase==="lobby"&&!(R.players&&R.players[pid])){leave();err="Xost sizni xonadan chiqardi.";render();return}
+    render()});
 }
 function leave(){if(ref)ref.off();ref=null;R=null;code=null;ls("bk_code",null)}
 async function create(){
@@ -173,7 +176,7 @@ function render(){
   const ids=Object.keys(R.players||{}),host=R.host===pid;
   if(R.phase==="lobby"){
     a.innerHTML=`<div class="panel"><h2>Xona kodi</h2><div class="code">${esc(code)}</div><p class="sub">Kursdoshlarga shu kodni ayting.</p></div>
-    <div class="panel"><h2>O‘yinchilar (${ids.length})</h2>${ids.map(i=>`<div class="f" style="border-color:var(--line)"><span>${esc(R.players[i].n)}${i===R.host?" (xost)":""}${i===pid?" (sen)":""}</span>${host&&R.players[i].bot?`<button class="sm ghost" data-a="rmbot" data-i="${i}">Olib tashlash</button>`:""}</div>`).join("")}${E}
+    <div class="panel"><h2>O‘yinchilar (${ids.length})</h2>${ids.map(i=>`<div class="f" style="border-color:var(--line)"><span>${esc(R.players[i].n)}${i===R.host?" (xost)":""}${i===pid?" (sen)":""}</span>${host&&i!==pid?`<button class="sm ghost" data-a="rm" data-i="${i}">Olib tashlash</button>`:""}</div>`).join("")}${E}
     ${host?`<p class="sub" style="margin-top:10px">Odam yetmasa, botlar qo‘shiladi. 4 tadan kam bo‘lsa, boshlaganda o‘zi to‘ldiriladi.</p><div class="row" style="margin-top:8px"><button class="ghost" data-a="addbot">+ Bot qo‘shish</button></div><label for="pl">Bunkerdagi joylar soni (bo‘sh qolsa, yarmi)</label><input id="pl" type="number" min="1" value="${esc(PL)}"><div class="row" style="margin-top:12px"><button data-a="start">O‘yinni boshlash</button></div>`:`<p class="sub" style="margin-top:10px">Xost o‘yinni boshlashini kuting...</p>`}
     <div class="row" style="margin-top:12px"><button class="ghost sm" data-a="leave">Chiqish</button></div></div>`;
     const pl=$("#pl");if(pl)pl.oninput=()=>PL=pl.value;return;
@@ -195,7 +198,7 @@ document.addEventListener("click",e=>{
   else if(a==="join")join();
   else if(a==="start")startGame();
   else if(a==="addbot")addBot();
-  else if(a==="rmbot")ref.child("players/"+i).remove();
+  else if(a==="rm"){const p=R.players[i];if(p&&(p.bot||confirm(p.n+" xonadan chiqarilsinmi?")))ref.child("players/"+i).remove()}
   else if(a==="leave"){if(confirm("Xonadan chiqasizmi?")){leave();render()}}
   else if(a==="open")ref.child("players/"+pid+"/open/"+b.dataset.k).set(true);
   else if(a==="vote"){const r=ref.child("votes/"+pid);(R.votes&&R.votes[pid]===i)?r.remove():r.set(i)}
