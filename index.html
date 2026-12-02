@@ -64,6 +64,7 @@ bagaj:["Tez yordam sumkasi","Gitara","Gaz plitasi","Urug‘lar to‘plami","Rats
 fakt:["Ikki tilni mukammal biladi","Egizak aka-ukasi bor","Sobiq chempion sportchi","Farzand ko‘rish imkoniyati bor","Hech qachon yolg‘on gapirmaydi","Juda ko‘p gapiradi","Yer ostida yashagan","Sirni saqlay olmaydi","Bolalarni yaxshi ko‘radi","Sobiq josus"]};
 const DIS=[["Yadroviy urush","Tashqarida radiatsiya. Kamida 5 yil chiqib bo‘lmaydi."],["Zombi virusi","Yer yuzining katta qismi zararlangan. Tashqariga chiqish xavfli."],["Meteorit zarbasi","Osmon changdan qoraygan. Quyosh yillar davomida ko‘rinmaydi."],["Yangi muzlik davri","Harorat -60°C ga tushgan. Tashqarida omon qolish mumkin emas."],["Robotlar qo‘zg‘oloni","Sun’iy intellekt odamlarni ov qilmoqda."],["Kimyoviy falokat","Havo zaharlangan. Faqat himoyalangan joyda yashash mumkin."]];
 const BUN=[["Katta, lekin oziq-ovqat kam","120 m². Suv bor, oziq-ovqat atigi 1 yilga yetadi."],["Kichik va qulay","60 m². Dorixona va generator bor, yotoq joylari kam."],["Eski harbiy bunker","200 m². Qurol-yarog‘ ombori va ratsiya bor, kasalxona yo‘q."],["Ekin maydonli bunker","90 m². Yer osti issiqxonasi bor, elektr tez-tez o‘chadi."],["Kutubxonali bunker","150 m². Kitob va kompyuterlar ko‘p, oziq-ovqat o‘rtacha."]];
+const BN=["Alisher","Dilnoza","Jasur","Malika","Sardor","Zarina","Bobur","Nigora","Otabek","Madina","Timur","Sevara"];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rnd=n=>Math.floor(Math.random()*n);
@@ -97,15 +98,20 @@ async function join(){
   if(!(r.players&&r.players[pid]))await db.ref("rooms/"+c+"/players/"+pid).set({n});
   err="";listen(c);
 }
+const botId=()=>"bot_"+Math.random().toString(36).slice(2,8);
+function botName(pl){const used=new Set(Object.values(pl).map(p=>p.n));const f=BN.filter(x=>!used.has("Bot "+x));return "Bot "+(f.length?f[rnd(f.length)]:BN[rnd(BN.length)])}
+function addBot(){if(Object.keys(R.players).length>=16)return;ref.child("players/"+botId()).set({n:botName(R.players),bot:true})}
 function startGame(){
-  const ids=Object.keys(R.players);if(ids.length<3){err="Kamida 3 ta o‘yinchi kerak.";return render()}
+  const pn=Object.assign({},R.players);
+  while(Object.keys(pn).length<4)pn[botId()]={n:botName(pn),bot:true};
+  const ids=Object.keys(pn);
   let pl=parseInt(PL)||Math.floor(ids.length/2);pl=Math.max(1,Math.min(ids.length-1,pl));
   const pools={};for(const k in D)pools[k]=shuf(D[k]);
   const players={};
   ids.forEach((id,i)=>{const c={};for(const k in D)c[k]=pools[k][i%pools[k].length];
     c.yosh=(18+rnd(58))+" yosh, "+(rnd(2)?"erkak":"ayol");
     const open={};K.forEach(([k])=>open[k]=false);
-    players[id]={n:R.players[id].n,c,open,out:false}});
+    players[id]={n:pn[id].n,c,open,out:false};if(pn[id].bot)players[id].bot=true});
   err="";ref.update({phase:"play",places:pl,dis:DIS[rnd(DIS.length)],bun:BUN[rnd(BUN.length)],round:1,msg:"",votes:null,players});
 }
 const alive=()=>Object.keys(R.players).filter(i=>!R.players[i].out);
@@ -125,6 +131,22 @@ function auto(){
   const mx=Math.max(...vals),top=Object.keys(c).filter(i=>c[i]===mx);
   if(top.length>1){ref.update({msg:"Teng ovoz: "+top.map(i=>R.players[i].n).join(", ")+". Qayta ovoz bering yoki bittasini o‘zingiz tanlab chetlating."});return}
   elim(top[0]);
+}
+const done=new Set();
+function botTick(){
+  if(!R||R.phase!=="play"||R.host!==pid)return;
+  const rd=R.round,c=code;
+  Object.keys(R.players).forEach(id=>{
+    const p=R.players[id];if(!p.bot||p.out)return;
+    const ok="o"+c+rd+id,vk="v"+c+rd+id;
+    if(!done.has(ok)){done.add(ok);setTimeout(()=>{
+      if(!R||R.phase!=="play"||R.round!==rd||(R.players[id]&&R.players[id].out))return;
+      ref.child("players/"+id+"/open/"+K[Math.min(rd-1,K.length-1)][0]).set(true)},2000+rnd(4000))}
+    if(!done.has(vk)){done.add(vk);setTimeout(()=>{
+      if(!R||R.phase!=="play"||R.round!==rd||(R.players[id]&&R.players[id].out))return;
+      const t=alive().filter(x=>x!==id);if(!t.length)return;
+      ref.child("votes/"+id).set(t[rnd(t.length)])},9000+rnd(8000))}
+  });
 }
 function card(id,p,cnt){
   const me=id===pid,rows=K.map(([k,l])=>`<div class="f"><b>${l}</b><i>${p.open&&p.open[k]?esc(p.c[k]):'<span class="bar"></span>'}</i></div>`).join("");
@@ -151,8 +173,8 @@ function render(){
   const ids=Object.keys(R.players||{}),host=R.host===pid;
   if(R.phase==="lobby"){
     a.innerHTML=`<div class="panel"><h2>Xona kodi</h2><div class="code">${esc(code)}</div><p class="sub">Kursdoshlarga shu kodni ayting.</p></div>
-    <div class="panel"><h2>O‘yinchilar (${ids.length})</h2>${ids.map(i=>`<div class="f" style="border-color:var(--line)"><span>${esc(R.players[i].n)}${i===R.host?" (xost)":""}${i===pid?" (sen)":""}</span></div>`).join("")}${E}
-    ${host?`<label for="pl">Bunkerdagi joylar soni (bo‘sh qolsa, yarmi)</label><input id="pl" type="number" min="1" value="${esc(PL)}"><div class="row" style="margin-top:12px"><button data-a="start">O‘yinni boshlash</button></div>`:`<p class="sub" style="margin-top:10px">Xost o‘yinni boshlashini kuting...</p>`}
+    <div class="panel"><h2>O‘yinchilar (${ids.length})</h2>${ids.map(i=>`<div class="f" style="border-color:var(--line)"><span>${esc(R.players[i].n)}${i===R.host?" (xost)":""}${i===pid?" (sen)":""}</span>${host&&R.players[i].bot?`<button class="sm ghost" data-a="rmbot" data-i="${i}">Olib tashlash</button>`:""}</div>`).join("")}${E}
+    ${host?`<p class="sub" style="margin-top:10px">Odam yetmasa, botlar qo‘shiladi. 4 tadan kam bo‘lsa, boshlaganda o‘zi to‘ldiriladi.</p><div class="row" style="margin-top:8px"><button class="ghost" data-a="addbot">+ Bot qo‘shish</button></div><label for="pl">Bunkerdagi joylar soni (bo‘sh qolsa, yarmi)</label><input id="pl" type="number" min="1" value="${esc(PL)}"><div class="row" style="margin-top:12px"><button data-a="start">O‘yinni boshlash</button></div>`:`<p class="sub" style="margin-top:10px">Xost o‘yinni boshlashini kuting...</p>`}
     <div class="row" style="margin-top:12px"><button class="ghost sm" data-a="leave">Chiqish</button></div></div>`;
     const pl=$("#pl");if(pl)pl.oninput=()=>PL=pl.value;return;
   }
@@ -160,10 +182,11 @@ function render(){
   a.innerHTML=`<div class="panel"><h2>${esc(R.dis[0])}</h2><p>${esc(R.dis[1])}</p><h2 style="margin-top:10px">Bunker: ${esc(R.bun[0])}</h2><p>${esc(R.bun[1])}</p></div>
   <div class="status"><span>Xona ${esc(code)}</span><span>Raund ${R.round}</span><span>Joylar: ${R.places}</span><span>Qolganlar: ${al.length}</span></div>
   ${R.phase==="over"?`<div class="panel"><h2>Bunker yopildi</h2><p>Bunkerga kirganlar: <b>${al.map(i=>esc(R.players[i].n)).join(", ")}</b></p>${host?'<button data-a="again">Yangi o‘yin (lobbiga qaytish)</button>':""}</div>`:
-  `<div class="panel"><div class="row"><button class="ghost" data-a="timer">Taymer: <span id="tm">60</span> s</button>${host?'<button data-a="auto">Ko‘p ovoz olganni chetlatish</button>':""}</div><p class="sub" style="margin-top:8px">Har kim gapirgach, o‘z telefonidan ovoz beradi. ${host?"Chetlatishni xost bosadi.":""}</p>${R.msg?`<p class="msg">${esc(R.msg)}</p>`:""}</div>`}
+  `<div class="panel"><div class="row"><button class="ghost" data-a="timer">Taymer: <span id="tm">60</span> s</button>${host?'<button data-a="auto">Ko‘p ovoz olganni chetlatish</button>':""}</div><p class="sub" style="margin-top:8px">Har kim gapirgach, o‘z telefonidan ovoz beradi. Botlar o‘zi karta ochadi va ovoz beradi. ${host?"Chetlatishni xost bosadi.":""}</p>${R.msg?`<p class="msg">${esc(R.msg)}</p>`:""}</div>`}
   ${R.players[pid]&&R.players[pid].out?'<div class="panel"><p style="margin:0">Sen chetlatilding. Tomosha qilishda davom et.</p></div>':myCard()}
   <div class="grid">${ids.map(i=>card(i,R.players[i],cnt)).join("")}</div>
   <div class="row" style="margin-top:20px"><button class="ghost sm" data-a="leave">Xonadan chiqish</button></div>`;
+  botTick();
 }
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-a]");if(!b)return;
@@ -171,12 +194,14 @@ document.addEventListener("click",e=>{
   if(a==="create")create();
   else if(a==="join")join();
   else if(a==="start")startGame();
+  else if(a==="addbot")addBot();
+  else if(a==="rmbot")ref.child("players/"+i).remove();
   else if(a==="leave"){if(confirm("Xonadan chiqasizmi?")){leave();render()}}
   else if(a==="open")ref.child("players/"+pid+"/open/"+b.dataset.k).set(true);
   else if(a==="vote"){const r=ref.child("votes/"+pid);(R.votes&&R.votes[pid]===i)?r.remove():r.set(i)}
   else if(a==="out"){if(confirm(R.players[i].n+" chetlatilsinmi?"))elim(i)}
   else if(a==="auto")auto();
-  else if(a==="again"){const p={};Object.keys(R.players).forEach(k=>p[k]={n:R.players[k].n});ref.set({host:R.host,phase:"lobby",round:1,players:p,t:Date.now()})}
+  else if(a==="again"){const p={};Object.keys(R.players).forEach(k=>p[k]=R.players[k].bot?{n:R.players[k].n,bot:true}:{n:R.players[k].n});ref.set({host:R.host,phase:"lobby",round:1,players:p,t:Date.now()})}
   else if(a==="timer"){clearInterval(T);tl=60;const t=()=>{const el=$("#tm");if(el)el.textContent=Math.max(tl,0)};t();T=setInterval(()=>{tl--;t();if(tl<=0){clearInterval(T);try{navigator.vibrate&&navigator.vibrate(400)}catch(x){}}},1000)}
   else if(a==="theme"){const r=document.documentElement;r.dataset.theme=(r.dataset.theme==="light"||(!r.dataset.theme&&matchMedia("(prefers-color-scheme: light)").matches))?"dark":"light"}
 });
