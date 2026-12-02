@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bunker – onlayn</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Stardos+Stencil:wght@700&family=Special+Elite&display=swap">
+<style>
+:root{--wall:#23261f;--panel:#2f332b;--paper:#d9d2bb;--ink:#1d1f1b;--text:#e4e2d4;--hazard:#e0a526;--rust:#d2573a;--steel:#9aa294;--line:#454a3f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--wall:#d2d1c7;--panel:#e3e2d9;--paper:#f1ebd8;--text:#1d1f1b;--hazard:#c98a0a;--rust:#a63a22;--steel:#6b7367;--line:#b7b5a8}}
+:root[data-theme="light"]{--wall:#d2d1c7;--panel:#e3e2d9;--paper:#f1ebd8;--text:#1d1f1b;--hazard:#c98a0a;--rust:#a63a22;--steel:#6b7367;--line:#b7b5a8}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--wall);color:var(--text);font:16px/1.5 "Special Elite","Courier New",monospace;min-height:100%;background-image:repeating-linear-gradient(0deg,transparent 0 39px,rgba(0,0,0,.08) 39px 40px)}
+h1,h2,h3{font-family:"Stardos Stencil",Impact,sans-serif;margin:0;letter-spacing:.04em}
+.stripe{height:14px;background:repeating-linear-gradient(-45deg,var(--hazard) 0 14px,#1d1f1b 14px 28px)}
+header{padding:14px 16px 10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+header h1{font-size:34px}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px 40px}
+.panel{background:var(--panel);border:2px solid var(--line);border-left:8px solid var(--hazard);padding:14px;margin:12px 0}
+.panel h2{font-size:22px;margin-bottom:6px}
+input{width:100%;background:var(--paper);color:var(--ink);border:2px solid var(--steel);padding:10px;font:inherit;border-radius:0}
+label{display:block;margin:10px 0 4px}
+button{font:inherit;cursor:pointer;border:2px solid #1d1f1b;background:var(--hazard);color:#1d1f1b;padding:10px 14px;border-radius:0;min-height:44px;font-weight:700}
+button:focus-visible,input:focus-visible{outline:3px solid var(--text);outline-offset:2px}
+button.ghost{background:transparent;color:var(--text);border-color:var(--steel)}
+button.rust{background:var(--rust);color:#fff}
+button.sel{background:var(--rust);color:#fff}
+button.sm{min-height:36px;padding:4px 10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.status{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.status span{background:#1d1f1b;color:#e4e2d4;padding:4px 10px;border-left:6px solid var(--hazard)}
+.msg{background:var(--rust);color:#fff;padding:10px 12px;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{background:var(--paper);color:var(--ink);padding:12px;position:relative;border:2px solid #1d1f1b;box-shadow:5px 5px 0 rgba(0,0,0,.35)}
+.card.out{opacity:.55;filter:grayscale(1)}
+.card.me{outline:4px solid var(--hazard)}
+.card h3{font-size:21px;border-bottom:3px double #1d1f1b;padding-bottom:4px;margin-bottom:6px}
+.f{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px dotted #8a866f;padding:3px 0;font-size:14px}
+.f b{font-weight:400;color:#5a5846;flex:none}
+.f i{font-style:normal;text-align:right}
+.bar{display:inline-block;width:92px;height:15px;background:#1d1f1b;vertical-align:middle}
+.stamp{position:absolute;right:8px;top:44%;transform:rotate(-14deg);border:4px solid #a63a22;color:#a63a22;font-family:"Stardos Stencil",Impact,sans-serif;font-size:24px;padding:2px 10px;background:rgba(241,235,216,.9)}
+.cf{display:flex;gap:6px;margin-top:10px;align-items:center;flex-wrap:wrap}
+.code{font-family:"Stardos Stencil",Impact,sans-serif;font-size:56px;letter-spacing:.2em;color:var(--hazard)}
+.sub{color:var(--steel);font-size:14px;margin:0}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<header><h1>BUNKER</h1><button class="ghost sm" data-a="theme">Yorug‘/qorong‘u</button></header>
+<div class="wrap" id="app"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/9.23.0/firebase-app-compat.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/9.23.0/firebase-database-compat.min.js"></script>
+<script>
+const FB={authDomain:"bunker-uz-cbc92.firebaseapp.com",databaseURL:"https://bunker-uz-cbc92-default-rtdb.firebaseio.com",projectId:"bunker-uz-cbc92"};
+
+const K=[["kasb","Kasb"],["yosh","Yosh va jins"],["sog","Salomatlik"],["xobbi","Xobbi"],["fobiya","Fobiya"],["bagaj","Bagaj"],["fakt","Fakt"]];
+const D={
+kasb:["Shifokor","Duradgor","Elektrik","Oshpaz","Dehqon","O‘qituvchi","Dasturchi","Quruvchi-muhandis","Jarroh","Militsioner","Santexnik","Psixolog","Tikuvchi","Haydovchi","Veterinar","Sartarosh"],
+sog:["Mutlaqo sog‘lom","Astma","Diabet","Ko‘rish yomon","Kuchli allergiya","Surunkali yo‘tal","Bir oyog‘i nogiron","Yurak kasalligi","Temirday organizm","Uyqusizlik","Eshitmaydi","Spirtli ichimlikka qaram"],
+xobbi:["Baliq ovi","Shaxmat","Gitara chalish","Yoga","Pazandalik","Bog‘dorchilik","Kurash","Rasm chizish","Kitob o‘qish","Radio yig‘ish","Hikoya aytish","Mushuk boqish"],
+fobiya:["Yopiq joydan qo‘rqadi","Qorong‘ulikdan qo‘rqadi","Qondan qo‘rqadi","Mikroblardan qo‘rqadi","Balandlikdan qo‘rqadi","Yolg‘izlikdan qo‘rqadi","Hasharotlardan qo‘rqadi","Suvdan qo‘rqadi","Fobiyasi yo‘q"],
+bagaj:["Tez yordam sumkasi","Gitara","Gaz plitasi","Urug‘lar to‘plami","Ratsiya","Kitoblar to‘plami","Pichoqlar to‘plami","Generator","Suv filtri","Konserva qutisi","Qarta o‘yini","Qo‘l fonari"],
+fakt:["Ikki tilni mukammal biladi","Egizak aka-ukasi bor","Sobiq chempion sportchi","Farzand ko‘rish imkoniyati bor","Hech qachon yolg‘on gapirmaydi","Juda ko‘p gapiradi","Yer ostida yashagan","Sirni saqlay olmaydi","Bolalarni yaxshi ko‘radi","Sobiq josus"]};
+const DIS=[["Yadroviy urush","Tashqarida radiatsiya. Kamida 5 yil chiqib bo‘lmaydi."],["Zombi virusi","Yer yuzining katta qismi zararlangan. Tashqariga chiqish xavfli."],["Meteorit zarbasi","Osmon changdan qoraygan. Quyosh yillar davomida ko‘rinmaydi."],["Yangi muzlik davri","Harorat -60°C ga tushgan. Tashqarida omon qolish mumkin emas."],["Robotlar qo‘zg‘oloni","Sun’iy intellekt odamlarni ov qilmoqda."],["Kimyoviy falokat","Havo zaharlangan. Faqat himoyalangan joyda yashash mumkin."]];
+const BUN=[["Katta, lekin oziq-ovqat kam","120 m². Suv bor, oziq-ovqat atigi 1 yilga yetadi."],["Kichik va qulay","60 m². Dorixona va generator bor, yotoq joylari kam."],["Eski harbiy bunker","200 m². Qurol-yarog‘ ombori va ratsiya bor, kasalxona yo‘q."],["Ekin maydonli bunker","90 m². Yer osti issiqxonasi bor, elektr tez-tez o‘chadi."],["Kutubxonali bunker","150 m². Kitob va kompyuterlar ko‘p, oziq-ovqat o‘rtacha."]];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rnd=n=>Math.floor(Math.random()*n);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(x){return null}};
+const ready=!/XXXX/.test(FB.databaseURL);
+let db,ref=null,R=null,code=null,err="",PL="",NAME=ls("bk_name")||"",tl=0,T=null;
+let pid=ls("bk_pid");if(!pid){pid=Math.random().toString(36).slice(2,10);ls("bk_pid",pid)}
+if(ready){firebase.initializeApp(FB);db=firebase.database()}
+
+function listen(c){
+  code=c;ref=db.ref("rooms/"+c);ls("bk_code",c);
+  ref.on("value",s=>{R=s.val();if(!R){leave();err="Xona topilmadi yoki o‘chirilgan.";render();return}render()});
+}
+function leave(){if(ref)ref.off();ref=null;R=null;code=null;ls("bk_code",null)}
+async function create(){
+  const n=$("#nm").value.trim();if(!n){err="Ismingizni yozing.";return render()}
+  NAME=n;ls("bk_name",n);
+  const L="ABCDEFGHJKLMNPQRSTUVWXYZ";let c="";for(let i=0;i<4;i++)c+=L[rnd(L.length)];
+  await db.ref("rooms/"+c).set({host:pid,phase:"lobby",round:1,players:{[pid]:{n}},t:Date.now()});
+  err="";listen(c);
+}
+async function join(){
+  const n=$("#nm").value.trim(),c=($("#cd").value||"").trim().toUpperCase();
+  if(!n){err="Ismingizni yozing.";return render()}
+  if(c.length!==4){err="4 harfli xona kodini yozing.";return render()}
+  NAME=n;ls("bk_name",n);
+  const s=await db.ref("rooms/"+c).get();const r=s.val();
+  if(!r){err="Bunday xona yo‘q.";return render()}
+  if(r.phase!=="lobby"&&!(r.players&&r.players[pid])){err="O‘yin allaqachon boshlangan.";return render()}
+  if(!(r.players&&r.players[pid]))await db.ref("rooms/"+c+"/players/"+pid).set({n});
+  err="";listen(c);
+}
+function startGame(){
+  const ids=Object.keys(R.players);if(ids.length<3){err="Kamida 3 ta o‘yinchi kerak.";return render()}
+  let pl=parseInt(PL)||Math.floor(ids.length/2);pl=Math.max(1,Math.min(ids.length-1,pl));
+  const pools={};for(const k in D)pools[k]=shuf(D[k]);
+  const players={};
+  ids.forEach((id,i)=>{const c={};for(const k in D)c[k]=pools[k][i%pools[k].length];
+    c.yosh=(18+rnd(58))+" yosh, "+(rnd(2)?"erkak":"ayol");
+    const open={};K.forEach(([k])=>open[k]=false);
+    players[id]={n:R.players[id].n,c,open,out:false}});
+  err="";ref.update({phase:"play",places:pl,dis:DIS[rnd(DIS.length)],bun:BUN[rnd(BUN.length)],round:1,msg:"",votes:null,players});
+}
+const alive=()=>Object.keys(R.players).filter(i=>!R.players[i].out);
+function elim(t){
+  const u={};u["players/"+t+"/out"]=true;K.forEach(([k])=>u["players/"+t+"/open/"+k]=true);
+  u.votes=null;u.round=R.round+1;u.msg="";
+  if(alive().length-1<=R.places)u.phase="over";
+  ref.update(u);
+}
+function counts(){
+  const c={};const al=new Set(alive());
+  Object.entries(R.votes||{}).forEach(([v,t])=>{if(al.has(v)&&al.has(t))c[t]=(c[t]||0)+1});return c;
+}
+function auto(){
+  const c=counts(),vals=Object.values(c);
+  if(!vals.length){ref.update({msg:"Hali hech kim ovoz bermagan."});return}
+  const mx=Math.max(...vals),top=Object.keys(c).filter(i=>c[i]===mx);
+  if(top.length>1){ref.update({msg:"Teng ovoz: "+top.map(i=>R.players[i].n).join(", ")+". Qayta ovoz bering yoki bittasini o‘zingiz tanlab chetlating."});return}
+  elim(top[0]);
+}
+function card(id,p,cnt){
+  const me=id===pid,rows=K.map(([k,l])=>`<div class="f"><b>${l}</b><i>${p.open&&p.open[k]?esc(p.c[k]):'<span class="bar"></span>'}</i></div>`).join("");
+  let ctl="";
+  if(!p.out&&R.phase==="play"){
+    const mine=R.votes&&R.votes[pid]===id,iAm=R.players[pid]&&!R.players[pid].out;
+    ctl=`<div class="cf"><span>Ovozlar: <b>${cnt[id]||0}</b></span>`+(iAm&&!me?`<button class="sm ${mine?"sel":""}" data-a="vote" data-i="${id}">${mine?"Ovoz berildi":"Ovoz berish"}</button>`:"")+(R.host===pid?`<button class="sm rust" data-a="out" data-i="${id}">Chetlatish</button>`:"")+`</div>`;
+  }
+  return `<div class="card${p.out?" out":""}${me?" me":""}"><h3>${esc(p.n)}${me?" (sen)":""}</h3>${rows}${p.out?'<div class="stamp">CHETLATILDI</div>':""}${ctl}</div>`;
+}
+function myCard(){
+  const p=R.players[pid];if(!p||!p.c)return"";
+  const hint=K[Math.min(R.round-1,K.length-1)][1];
+  const rows=K.map(([k,l])=>`<div class="f"><b>${l}</b><i>${esc(p.c[k])}</i>${p.open[k]?'<span class="sub" style="color:#5a5846">ochiq</span>':`<button class="sm" data-a="open" data-k="${k}">Ochish</button>`}</div>`).join("");
+  return `<div class="panel"><h2>Sening maxfiy kartalaring</h2><p class="sub">Faqat sen ko‘rasan. “Ochish” bosilsa, karta hammaga ko‘rinadi. Bu raundda tavsiya: <b>${hint}</b>.</p><div class="card" style="margin-top:10px">${rows}</div></div>`;
+}
+function render(){
+  const a=$("#app"),E=err?`<p class="msg">${esc(err)}</p>`:"";
+  if(!ready){a.innerHTML=`<div class="panel"><h2>Firebase ulanmagan</h2><p>Faylning boshidagi <b>FB</b> sozlamasiga o‘z Firebase ma’lumotlaringizni yozing, so‘ng qayta yuklang.</p></div>`;return}
+  if(!code||!R){a.innerHTML=`<div class="panel"><h2>Onlayn o‘yin</h2><p class="sub">Har kim o‘z telefonidan kiradi va faqat o‘z kartalarini ko‘radi.</p>${E}
+  <label for="nm">Ismingiz</label><input id="nm" maxlength="20" value="${esc(NAME)}">
+  <div class="row" style="margin-top:12px"><button data-a="create">Yangi xona yaratish</button></div></div>
+  <div class="panel"><h2>Xonaga qo‘shilish</h2><label for="cd">Xona kodi (4 harf)</label><input id="cd" maxlength="4" autocapitalize="characters"><div class="row" style="margin-top:12px"><button data-a="join">Qo‘shilish</button></div></div>`;return}
+  const ids=Object.keys(R.players||{}),host=R.host===pid;
+  if(R.phase==="lobby"){
+    a.innerHTML=`<div class="panel"><h2>Xona kodi</h2><div class="code">${esc(code)}</div><p class="sub">Kursdoshlarga shu kodni ayting.</p></div>
+    <div class="panel"><h2>O‘yinchilar (${ids.length})</h2>${ids.map(i=>`<div class="f" style="border-color:var(--line)"><span>${esc(R.players[i].n)}${i===R.host?" (xost)":""}${i===pid?" (sen)":""}</span></div>`).join("")}${E}
+    ${host?`<label for="pl">Bunkerdagi joylar soni (bo‘sh qolsa, yarmi)</label><input id="pl" type="number" min="1" value="${esc(PL)}"><div class="row" style="margin-top:12px"><button data-a="start">O‘yinni boshlash</button></div>`:`<p class="sub" style="margin-top:10px">Xost o‘yinni boshlashini kuting...</p>`}
+    <div class="row" style="margin-top:12px"><button class="ghost sm" data-a="leave">Chiqish</button></div></div>`;
+    const pl=$("#pl");if(pl)pl.oninput=()=>PL=pl.value;return;
+  }
+  const al=alive(),cnt=counts();
+  a.innerHTML=`<div class="panel"><h2>${esc(R.dis[0])}</h2><p>${esc(R.dis[1])}</p><h2 style="margin-top:10px">Bunker: ${esc(R.bun[0])}</h2><p>${esc(R.bun[1])}</p></div>
+  <div class="status"><span>Xona ${esc(code)}</span><span>Raund ${R.round}</span><span>Joylar: ${R.places}</span><span>Qolganlar: ${al.length}</span></div>
+  ${R.phase==="over"?`<div class="panel"><h2>Bunker yopildi</h2><p>Bunkerga kirganlar: <b>${al.map(i=>esc(R.players[i].n)).join(", ")}</b></p>${host?'<button data-a="again">Yangi o‘yin (lobbiga qaytish)</button>':""}</div>`:
+  `<div class="panel"><div class="row"><button class="ghost" data-a="timer">Taymer: <span id="tm">60</span> s</button>${host?'<button data-a="auto">Ko‘p ovoz olganni chetlatish</button>':""}</div><p class="sub" style="margin-top:8px">Har kim gapirgach, o‘z telefonidan ovoz beradi. ${host?"Chetlatishni xost bosadi.":""}</p>${R.msg?`<p class="msg">${esc(R.msg)}</p>`:""}</div>`}
+  ${R.players[pid]&&R.players[pid].out?'<div class="panel"><p style="margin:0">Sen chetlatilding. Tomosha qilishda davom et.</p></div>':myCard()}
+  <div class="grid">${ids.map(i=>card(i,R.players[i],cnt)).join("")}</div>
+  <div class="row" style="margin-top:20px"><button class="ghost sm" data-a="leave">Xonadan chiqish</button></div>`;
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-a]");if(!b)return;
+  const a=b.dataset.a,i=b.dataset.i;
+  if(a==="create")create();
+  else if(a==="join")join();
+  else if(a==="start")startGame();
+  else if(a==="leave"){if(confirm("Xonadan chiqasizmi?")){leave();render()}}
+  else if(a==="open")ref.child("players/"+pid+"/open/"+b.dataset.k).set(true);
+  else if(a==="vote"){const r=ref.child("votes/"+pid);(R.votes&&R.votes[pid]===i)?r.remove():r.set(i)}
+  else if(a==="out"){if(confirm(R.players[i].n+" chetlatilsinmi?"))elim(i)}
+  else if(a==="auto")auto();
+  else if(a==="again"){const p={};Object.keys(R.players).forEach(k=>p[k]={n:R.players[k].n});ref.set({host:R.host,phase:"lobby",round:1,players:p,t:Date.now()})}
+  else if(a==="timer"){clearInterval(T);tl=60;const t=()=>{const el=$("#tm");if(el)el.textContent=Math.max(tl,0)};t();T=setInterval(()=>{tl--;t();if(tl<=0){clearInterval(T);try{navigator.vibrate&&navigator.vibrate(400)}catch(x){}}},1000)}
+  else if(a==="theme"){const r=document.documentElement;r.dataset.theme=(r.dataset.theme==="light"||(!r.dataset.theme&&matchMedia("(prefers-color-scheme: light)").matches))?"dark":"light"}
+});
+const sc=ls("bk_code");
+if(ready&&sc){db.ref("rooms/"+sc+"/players/"+pid).get().then(s=>{if(s.exists())listen(sc);else{ls("bk_code",null);render()}}).catch(render)}else render();
+</script>
+</body>
+</html>
