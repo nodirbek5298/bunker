@@ -10,10 +10,18 @@
 :root{--bg:#0a0c0b;--panel:#111513;--edge:#2a332d;--amber:#ffb000;--toxic:#8dff3a;--alarm:#ff3b2f;--text:#d9d6c3;--paper:#d8d1b8;--ink:#1a1c18;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}html,body{margin:0}
 body{background:radial-gradient(ellipse at 50% -10%,rgba(255,176,0,.14),transparent 55%),var(--bg);color:var(--text);font:16px/1.5 'Special Elite','Courier New',monospace;min-height:100%}
+body.tb{padding-top:70px}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.7))}
 header,.wrap,.stripe,.tag{position:relative;z-index:2}
 h1,h2,h3{font-family:'Stardos Stencil',Impact,sans-serif;margin:0;letter-spacing:.05em}
+#tbar{display:none;position:fixed;top:0;left:0;right:0;z-index:40;padding:calc(env(safe-area-inset-top,0px) + 6px) 12px 10px;background:rgba(10,12,11,.96);border-bottom:2px solid var(--amber);box-shadow:0 4px 20px rgba(0,0,0,.7);align-items:center;justify-content:center;gap:14px}
+#tbar .tt{font-size:13px;letter-spacing:.2em;color:#9aa294;text-transform:uppercase}
+#tbt{font-family:'Stardos Stencil',Impact,sans-serif;font-size:40px;line-height:1;color:var(--amber);text-shadow:0 0 14px var(--amber);letter-spacing:.08em}
+#tbp{position:absolute;left:0;bottom:0;height:4px;background:var(--toxic);box-shadow:0 0 10px var(--toxic);transition:width .25s linear}
+#tbar.hot{border-bottom-color:var(--alarm)}
+#tbar.hot #tbt{color:var(--alarm);text-shadow:0 0 16px var(--alarm)}
+#tbar.hot #tbp{background:var(--alarm);box-shadow:0 0 10px var(--alarm)}
 .stripe{height:14px;background:repeating-linear-gradient(-45deg,var(--amber) 0 14px,#111 14px 28px);background-size:39.6px 14px}
 header{padding:14px 16px 6px;display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:980px;margin:0 auto}
 .brand{display:flex;align-items:center;gap:12px}
@@ -38,7 +46,7 @@ header{padding:14px 16px 6px;display:flex;justify-content:space-between;align-it
 .cur::after{content:'▌';margin-left:4px;color:var(--amber)}
 input{width:100%;background:#0d100e;color:var(--amber);caret-color:var(--amber);border:1px solid var(--edge);padding:11px;font:inherit;border-radius:0}
 input:focus{outline:none;border-color:var(--amber);box-shadow:0 0 12px rgba(255,176,0,.5)}
-label{display:block;margin:10px 0 4px;color:var(--steel,#9aa294)}
+label{display:block;margin:10px 0 4px;color:#9aa294}
 button{font:inherit;font-weight:700;cursor:pointer;border:0;background:var(--amber);color:var(--ink);padding:10px 16px;min-height:44px;position:relative;overflow:hidden;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);transition:transform .15s,filter .15s}
 button::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg)}
 button:hover{filter:brightness(1.15)}button:active{transform:scale(.95)}
@@ -69,7 +77,6 @@ button.sm{min-height:36px;padding:4px 12px}
 .cf{display:flex;gap:6px;margin-top:10px;align-items:center;flex-wrap:wrap}
 .code{font-family:'Stardos Stencil',Impact,sans-serif;font-size:60px;letter-spacing:.22em;color:var(--amber);text-shadow:0 0 18px var(--amber)}
 .prow{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px dashed var(--edge);padding:6px 0}
-#tm.hot{color:var(--alarm)}
 @media (prefers-reduced-motion:no-preference){
 .stripe{animation:mv 1.2s linear infinite}
 @keyframes mv{to{background-position:39.6px 0}}
@@ -102,7 +109,7 @@ button::after{animation:sh 3.8s infinite}
 button.sel{animation:selp 1s ease-in-out infinite}
 @keyframes selp{50%{box-shadow:0 0 24px 4px var(--alarm)}}
 .status span::before{animation:bl 1.4s steps(2) infinite}
-#tm.hot{animation:bl .5s steps(2) infinite}
+#tbar.hot #tbt{animation:bl .5s steps(2) infinite}
 .enter .grid .card{animation:deal .6s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(var(--i)*70ms)}
 @keyframes deal{from{opacity:0;transform:translateY(40px) rotate(-6deg) scale(.88)}to{opacity:1;transform:none}}
 .enter .stamp{animation:slam .5s cubic-bezier(.2,1.6,.4,1) both;animation-delay:.5s}
@@ -115,6 +122,7 @@ button.sel{animation:selp 1s ease-in-out infinite}
 </head>
 <body>
 <canvas id='fx'></canvas>
+<div id='tbar'><span class='tt'>Gapirish vaqti</span><span id='tbt'>01:00</span><div id='tbp'></div></div>
 <div class='stripe'></div>
 <header>
 <div class='brand'><svg class='tre' viewBox='-50 -50 100 100'><g fill='currentColor'><g id='w'><path d='M-21 -36.37A42 42 0 0 1 21 -36.37L7 -12.12A14 14 0 0 0 -7 -12.12Z'/></g><use href='#w' transform='rotate(120)'/><use href='#w' transform='rotate(240)'/><circle r='6'/></g></svg><h1 class='glitch' data-text='BUNKER'>BUNKER</h1></div>
@@ -149,10 +157,24 @@ const rnd=n=>Math.floor(Math.random()*n);
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(x){return null}};
 const ready=!/XXXX/.test(FB.databaseURL);
-let db,ref=null,R=null,code=null,err='',PL='',NAME=ls('bk_name')||'',tl=0,T=null,lastScr='';
+let db,ref=null,R=null,code=null,err='',PL='',NAME=ls('bk_name')||'',lastScr='',off=0,cyc=0,vb=0;
 let pid=ls('bk_pid');if(!pid){pid=Math.random().toString(36).slice(2,10);ls('bk_pid',pid)}
-if(ready){firebase.initializeApp(FB);db=firebase.database()}
+if(ready){firebase.initializeApp(FB);db=firebase.database();db.ref('.info/serverTimeOffset').on('value',s=>off=s.val()||0)}
+const now=()=>Date.now()+off;
+const TURN=60000;
 function fx(k){const a=$('#app');if(k!==lastScr){lastScr=k;a.classList.add('enter');setTimeout(()=>a.classList.remove('enter'),2000)}}
+
+setInterval(()=>{
+  const b=$('#tbar');
+  if(!R||R.phase!=='play'||!R.tEnd){b.style.display='none';document.body.classList.remove('tb');return}
+  b.style.display='flex';document.body.classList.add('tb');
+  const ms=R.tEnd-now(),s=Math.max(0,Math.ceil(ms/1000));
+  $('#tbt').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+  b.classList.toggle('hot',s<=10);
+  $('#tbp').style.width=Math.max(0,Math.min(100,ms/(TURN/100)))+'%';
+  if(ms<=0&&vb!==R.tEnd){vb=R.tEnd;try{navigator.vibrate&&navigator.vibrate(300)}catch(x){}}
+  if(ms<=0&&R.host===pid&&cyc!==R.tEnd){cyc=R.tEnd;const te=R.tEnd;setTimeout(()=>{if(R&&R.phase==='play'&&R.tEnd===te)ref.update({tEnd:now()+TURN})},2500)}
+},250);
 
 function listen(c){
   code=c;ref=db.ref('rooms/'+c);ls('bk_code',c);
@@ -194,12 +216,12 @@ function startGame(){
     c.yosh=(18+rnd(58))+' yosh, '+(rnd(2)?'erkak':'ayol');
     const open={};K.forEach(([k])=>open[k]=false);
     players[id]={n:pn[id].n,c,open,out:false};if(pn[id].bot)players[id].bot=true});
-  err='';ref.update({phase:'play',places:pl,dis:DIS[rnd(DIS.length)],bun:BUN[rnd(BUN.length)],round:1,msg:'',votes:null,players});
+  err='';ref.update({phase:'play',places:pl,dis:DIS[rnd(DIS.length)],bun:BUN[rnd(BUN.length)],round:1,msg:'',votes:null,tEnd:now()+TURN,players});
 }
 const alive=()=>Object.keys(R.players).filter(i=>!R.players[i].out);
 function elim(t){
   const u={};u['players/'+t+'/out']=true;K.forEach(([k])=>u['players/'+t+'/open/'+k]=true);
-  u.votes=null;u.round=R.round+1;u.msg='';
+  u.votes=null;u.round=R.round+1;u.msg='';u.tEnd=now()+TURN;
   if(alive().length-1<=R.places)u.phase='over';
   ref.update(u);
 }
@@ -264,7 +286,7 @@ function render(){
   a.innerHTML=`<div class='panel alert'><h2 class='cur'>⚠ ${esc(R.dis[0])}</h2><p>${esc(R.dis[1])}</p><h2 style='margin-top:12px;color:var(--amber)'>Bunker: ${esc(R.bun[0])}</h2><p>${esc(R.bun[1])}</p></div>
   <div class='status'><span>Xona ${esc(code)}</span><span>Raund ${R.round}</span><span>Joylar: ${R.places}</span><span>Qolganlar: ${al.length}</span></div>
   ${R.phase==='over'?`<div class='panel ok'><h2>Bunker yopildi</h2><p>Bunkerga kirganlar: <b>${al.map(i=>esc(R.players[i].n)).join(', ')}</b></p>${host?'<button data-a=again>Yangi o‘yin (lobbiga qaytish)</button>':''}</div>`:
-  `<div class='panel'><div class='row'><button class='ghost' data-a='timer'>Taymer: <span id='tm'>60</span> s</button>${host?'<button data-a=auto>Ko‘p ovoz olganni chetlatish</button>':''}</div><p class='sub' style='margin-top:10px'>Har kim gapirgach, o‘z telefonidan ovoz beradi. Botlar o‘zi karta ochadi va ovoz beradi. ${host?'Chetlatishni xost bosadi.':''}</p>${R.msg?`<p class='msg'>${esc(R.msg)}</p>`:''}</div>`}
+  `<div class='panel'>${host?'<div class=row><button data-a=auto>Ko‘p ovoz olganni chetlatish</button><button class=ghost data-a=nxt>Keyingi gapiruvchi</button></div>':''}<p class='sub' style='margin-top:${host?10:0}px'>Taymer o‘zi yuradi: har kimga 1 daqiqa. Gapirgach, o‘z telefoningdan ovoz ber. Botlar o‘zi karta ochadi va ovoz beradi. ${host?'Chetlatishni xost bosadi.':''}</p>${R.msg?`<p class='msg'>${esc(R.msg)}</p>`:''}</div>`}
   ${R.players[pid]&&R.players[pid].out?'<div class=panel><p style=margin:0>Sen chetlatilding. Tomosha qilishda davom et.</p></div>':myCard()}
   <div class='grid'>${ids.map((i,n)=>card(i,R.players[i],cnt,n)).join('')}</div>
   <div class='row' style='margin-top:22px'><button class='ghost sm' data-a='leave'>Xonadan chiqish</button></div>`;
@@ -283,8 +305,8 @@ document.addEventListener('click',e=>{
   else if(a==='vote'){const r=ref.child('votes/'+pid);(R.votes&&R.votes[pid]===i)?r.remove():r.set(i)}
   else if(a==='out'){if(confirm(R.players[i].n+' chetlatilsinmi?'))elim(i)}
   else if(a==='auto')auto();
+  else if(a==='nxt')ref.update({tEnd:now()+TURN});
   else if(a==='again'){const p={};Object.keys(R.players).forEach(k=>p[k]=R.players[k].bot?{n:R.players[k].n,bot:true}:{n:R.players[k].n});ref.set({host:R.host,phase:'lobby',round:1,players:p,t:Date.now()})}
-  else if(a==='timer'){clearInterval(T);tl=60;const t=()=>{const el=$('#tm');if(el){el.textContent=Math.max(tl,0);el.classList.toggle('hot',tl<=10)}};t();T=setInterval(()=>{tl--;t();if(tl<=0){clearInterval(T);try{navigator.vibrate&&navigator.vibrate(400)}catch(x){}}},1000)}
 });
 const sc=ls('bk_code');
 if(ready&&sc){db.ref('rooms/'+sc+'/players/'+pid).get().then(s=>{if(s.exists())listen(sc);else{ls('bk_code',null);render()}}).catch(render)}else render();
