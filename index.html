@@ -23,7 +23,7 @@ h1,h2,h3{font-family:'Stardos Stencil',Impact,sans-serif;margin:0;letter-spacing
 #tbar.hot #tbt{color:var(--alarm);text-shadow:0 0 16px var(--alarm)}
 #tbar.hot #tbp{background:var(--alarm);box-shadow:0 0 10px var(--alarm)}
 .stripe{height:14px;background:repeating-linear-gradient(-45deg,var(--amber) 0 14px,#111 14px 28px);background-size:39.6px 14px}
-header{padding:14px 16px 6px;display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:980px;margin:0 auto}
+header{padding:14px 16px 6px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;max-width:980px;margin:0 auto}
 .brand{display:flex;align-items:center;gap:12px}
 .tre{width:46px;height:46px;color:var(--amber);filter:drop-shadow(0 0 8px var(--amber))}
 .glitch{font-size:38px;color:var(--amber);position:relative;text-shadow:0 0 14px rgba(255,176,0,.6)}
@@ -31,11 +31,11 @@ header{padding:14px 16px 6px;display:flex;justify-content:space-between;align-it
 .glitch::before{color:var(--alarm)}.glitch::after{color:var(--toxic)}
 .tag{margin:0 auto;max-width:980px;padding:0 16px;color:var(--toxic);font-size:13px;letter-spacing:.25em}
 .tag::after{content:'▌';margin-left:4px}
-.hud{display:flex;align-items:flex-end;gap:14px}
+.hud{display:flex;align-items:flex-end;gap:12px}
 .gm{display:flex;align-items:flex-end;gap:3px;height:30px}
 .gm span{width:4px;height:100%;background:var(--toxic);transform-origin:bottom;box-shadow:0 0 6px var(--toxic);transform:scaleY(.5)}
 .beacon{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffb3aa,#ff3b2f 55%,#7a1710);box-shadow:0 0 14px var(--alarm)}
-.wrap{max-width:980px;margin:0 auto;padding:0 14px 40px}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px 90px}
 .panel{background:rgba(17,21,19,.92);border:1px solid var(--edge);padding:16px;margin:14px 0;position:relative}
 .panel::before,.panel::after{content:'';position:absolute;width:18px;height:18px;border:3px solid var(--amber)}
 .panel::before{left:-2px;top:-2px;border-right:0;border-bottom:0}
@@ -43,6 +43,7 @@ header{padding:14px 16px 6px;display:flex;justify-content:space-between;align-it
 .panel h2{font-size:22px;margin-bottom:6px;color:var(--amber)}
 .alert{border-color:var(--alarm)}.alert::before,.alert::after{border-color:var(--alarm)}.alert h2{color:var(--alarm)}
 .ok{border-color:var(--toxic)}.ok::before,.ok::after{border-color:var(--toxic)}.ok h2{color:var(--toxic)}
+.ev{border-color:var(--amber);background:rgba(60,42,0,.55)}
 .cur::after{content:'▌';margin-left:4px;color:var(--amber)}
 input{width:100%;background:#0d100e;color:var(--amber);caret-color:var(--amber);border:1px solid var(--edge);padding:11px;font:inherit;border-radius:0}
 input:focus{outline:none;border-color:var(--amber);box-shadow:0 0 12px rgba(255,176,0,.5)}
@@ -54,6 +55,7 @@ button:focus-visible{outline:3px solid var(--text);outline-offset:2px}
 button.ghost{background:rgba(255,255,255,.07);color:var(--text);box-shadow:inset 0 0 0 2px var(--edge)}
 button.rust{background:var(--alarm);color:#fff}
 button.sel{background:var(--alarm);color:#fff;box-shadow:0 0 14px var(--alarm)}
+button.on{background:var(--toxic);color:var(--ink)}
 button.sm{min-height:36px;padding:4px 12px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .status{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
@@ -61,6 +63,16 @@ button.sm{min-height:36px;padding:4px 12px}
 .status span::before{content:'●';color:var(--toxic);margin-right:6px;font-size:11px}
 .msg{background:var(--alarm);color:#fff;padding:10px 12px;margin:10px 0}
 .sub{color:#9aa294;font-size:14px;margin:0}
+.sv{height:16px;background:#0d100e;border:1px solid var(--edge);margin-top:8px}
+.sv div{height:100%;transition:width .6s}
+.sv.hi div{background:var(--toxic);box-shadow:0 0 10px var(--toxic)}
+.sv.mid div{background:var(--amber);box-shadow:0 0 10px var(--amber)}
+.sv.lo div{background:var(--alarm);box-shadow:0 0 10px var(--alarm)}
+.act{margin-top:14px;padding:10px;border:1px dashed var(--amber);background:rgba(255,176,0,.06)}
+.act b{color:var(--amber)}
+.act .row{margin-top:8px;gap:6px}
+.shd{background:#1b7a8c;color:#fff;font-size:11px;padding:0 6px;letter-spacing:.1em}
+.lg{font-size:14px;border-bottom:1px dashed var(--edge);padding:4px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
 .card{background:repeating-linear-gradient(0deg,rgba(0,0,0,.03) 0 2px,transparent 2px 5px),var(--paper);color:var(--ink);padding:14px 12px 12px;position:relative;box-shadow:0 8px 22px rgba(0,0,0,.7);transition:transform .25s,box-shadow .25s}
 .card::before{content:'MAXFIY';position:absolute;top:10px;right:10px;font-size:11px;letter-spacing:.2em;color:#a63a22;border:1px solid #a63a22;padding:0 6px;transform:rotate(4deg)}
@@ -77,7 +89,22 @@ button.sm{min-height:36px;padding:4px 12px}
 .cf{display:flex;gap:6px;margin-top:10px;align-items:center;flex-wrap:wrap}
 .code{font-family:'Stardos Stencil',Impact,sans-serif;font-size:60px;letter-spacing:.22em;color:var(--amber);text-shadow:0 0 18px var(--amber)}
 .prow{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px dashed var(--edge);padding:6px 0}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--amber);color:var(--ink);padding:8px 16px;z-index:60}
+.chb{display:none;position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:45;width:54px;height:54px;border-radius:50%;clip-path:none;font-size:24px;padding:0}
+body.inroom .chb{display:block}
+.chb i{position:absolute;top:2px;right:2px;background:var(--alarm);color:#fff;font-size:11px;font-style:normal;min-width:18px;border-radius:9px;padding:0 4px}
+#chat{display:none;position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 78px);width:min(340px,calc(100% - 24px));height:340px;z-index:45;background:rgba(10,12,11,.97);border:2px solid var(--amber);flex-direction:column}
+#chat.open{display:flex}
+#cm{flex:1;overflow:auto;padding:8px;font-size:14px}
+#cm b{color:var(--amber)}
+.emo{display:flex;gap:4px;padding:4px 8px;flex-wrap:wrap}
+.emo button{min-height:32px;padding:0 8px;clip-path:none;background:#1a201c;font-size:18px}
+.cin{display:flex;gap:6px;padding:8px}
+.fl{position:fixed;bottom:80px;z-index:46;font-size:40px;pointer-events:none;text-align:center}
+.fl small{display:block;font-size:11px;color:var(--text)}
 @media (prefers-reduced-motion:no-preference){
+.fl{animation:fup 2.6s ease-out forwards}
+@keyframes fup{from{transform:translateY(0) scale(.6);opacity:1}to{transform:translateY(-60vh) scale(1.4);opacity:0}}
 .stripe{animation:mv 1.2s linear infinite}
 @keyframes mv{to{background-position:39.6px 0}}
 .tre svg{animation:spin 9s linear infinite;transform-origin:center}
@@ -126,10 +153,12 @@ button.sel{animation:selp 1s ease-in-out infinite}
 <div class='stripe'></div>
 <header>
 <div class='brand'><svg class='tre' viewBox='-50 -50 100 100'><g fill='currentColor'><g id='w'><path d='M-21 -36.37A42 42 0 0 1 21 -36.37L7 -12.12A14 14 0 0 0 -7 -12.12Z'/></g><use href='#w' transform='rotate(120)'/><use href='#w' transform='rotate(240)'/><circle r='6'/></g></svg><h1 class='glitch' data-text='BUNKER'>BUNKER</h1></div>
-<div class='hud'><div class='gm'><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class='beacon'></div></div>
+<div class='hud'><button id='snb' class='ghost sm' data-a='snd'>♪ Ovoz: o‘chiq</button><div class='gm'><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class='beacon'></div></div>
 </header>
 <div class='tag'>YER OSTI PANOHGOHI // TERMINAL 01</div>
 <div class='wrap' id='app'></div>
+<button class='chb' data-a='chat' aria-label='Chat'>💬<i id='chn' style='display:none'></i></button>
+<div id='chat'><div id='cm'></div><div class='emo'><button data-a='rx' data-e='🔥'>🔥</button><button data-a='rx' data-e='😂'>😂</button><button data-a='rx' data-e='😱'>😱</button><button data-a='rx' data-e='🤔'>🤔</button><button data-a='rx' data-e='👍'>👍</button><button data-a='rx' data-e='👎'>👎</button><button data-a='rx' data-e='☢️'>☢️</button></div><div class='cin'><input id='ci' maxlength='140' placeholder='Xabar yozing...'><button class='sm' data-a='say'>▶</button></div></div>
 <script src='https://cdnjs.cloudflare.com/ajax/libs/firebase/9.23.0/firebase-app-compat.min.js'></script>
 <script src='https://cdnjs.cloudflare.com/ajax/libs/firebase/9.23.0/firebase-database-compat.min.js'></script>
 <script>
@@ -141,13 +170,38 @@ function f(){if(!document.hidden){x.clearRect(0,0,w,h);for(const p of P){p.y-=p.
 const FB={authDomain:'bunker-uz-cbc92.firebaseapp.com',databaseURL:'https://bunker-uz-cbc92-default-rtdb.firebaseio.com',projectId:'bunker-uz-cbc92'};
 
 const K=[['kasb','Kasb'],['yosh','Yosh va jins'],['sog','Salomatlik'],['xobbi','Xobbi'],['fobiya','Fobiya'],['bagaj','Bagaj'],['fakt','Fakt']];
-const D={
-kasb:['Shifokor','Duradgor','Elektrik','Oshpaz','Dehqon','O‘qituvchi','Dasturchi','Quruvchi-muhandis','Jarroh','Militsioner','Santexnik','Psixolog','Tikuvchi','Haydovchi','Veterinar','Sartarosh'],
-sog:['Mutlaqo sog‘lom','Astma','Diabet','Ko‘rish yomon','Kuchli allergiya','Surunkali yo‘tal','Bir oyog‘i nogiron','Yurak kasalligi','Temirday organizm','Uyqusizlik','Eshitmaydi','Spirtli ichimlikka qaram'],
-xobbi:['Baliq ovi','Shaxmat','Gitara chalish','Yoga','Pazandalik','Bog‘dorchilik','Kurash','Rasm chizish','Kitob o‘qish','Radio yig‘ish','Hikoya aytish','Mushuk boqish'],
-fobiya:['Yopiq joydan qo‘rqadi','Qorong‘ulikdan qo‘rqadi','Qondan qo‘rqadi','Mikroblardan qo‘rqadi','Balandlikdan qo‘rqadi','Yolg‘izlikdan qo‘rqadi','Hasharotlardan qo‘rqadi','Suvdan qo‘rqadi','Fobiyasi yo‘q'],
-bagaj:['Tez yordam sumkasi','Gitara','Gaz plitasi','Urug‘lar to‘plami','Ratsiya','Kitoblar to‘plami','Pichoqlar to‘plami','Generator','Suv filtri','Konserva qutisi','Qarta o‘yini','Qo‘l fonari'],
-fakt:['Ikki tilni mukammal biladi','Egizak aka-ukasi bor','Sobiq chempion sportchi','Farzand ko‘rish imkoniyati bor','Hech qachon yolg‘on gapirmaydi','Juda ko‘p gapiradi','Yer ostida yashagan','Sirni saqlay olmaydi','Bolalarni yaxshi ko‘radi','Sobiq josus']};
+const KL=Object.fromEntries(K);
+const T={
+kasb:{'Shifokor':5,'Jarroh':5,'Dehqon':4,'Elektrik':4,'Santexnik':4,'Quruvchi-muhandis':4,'Kimyogar':4,'Hamshira':4,'Farmatsevt':3,'Oshpaz':3,'Duradgor':3,'Veterinar':3,'Psixolog':3,'Militsioner':3,'O‘qituvchi':2,'Dasturchi':2,'Tikuvchi':2,'Haydovchi':2,'Taksichi':2,'Matematik':2,'Sartarosh':1,'Talaba':1,'Aktyor':1,'Menejer':1,'Iqtisodchi':1,'Blogger':0},
+sog:{'Mutlaqo sog‘lom':2,'Temirday organizm':3,'Immuniteti kuchli':2,'Yaxshi uxlaydi':1,'Astma':-1,'Diabet':-2,'Ko‘rish yomon':-1,'Kuchli allergiya':-1,'Surunkali yo‘tal':-1,'Bir oyog‘i nogiron':-2,'Yurak kasalligi':-2,'Uyqusizlik':-1,'Eshitmaydi':-1,'Spirtli ichimlikka qaram':-2,'Tez charchaydi':-1},
+xobbi:{'Bog‘dorchilik':2,'Baliq ovi':1,'Yoga':1,'Pazandalik':1,'Kurash':1,'Radio yig‘ish':1,'Hikoya aytish':1,'Futbol':1,'Suzish':1,'Chang‘i':1,'Kompyuter o‘yinlari':-1,'TikTok video':-1},
+fobiya:{'Fobiyasi yo‘q':1,'Yopiq joydan qo‘rqadi':-3,'Qorong‘ulikdan qo‘rqadi':-2,'Qondan qo‘rqadi':-1,'Mikroblardan qo‘rqadi':-1,'Yolg‘izlikdan qo‘rqadi':-1,'Hasharotlardan qo‘rqadi':-1,'Suvdan qo‘rqadi':-1,'Ommaviy chiqishdan qo‘rqadi':-1},
+bagaj:{'Tez yordam sumkasi':2,'Dori-darmon qutisi':2,'Generator':2,'Suv filtri':2,'Ichimlik suvi (100 l)':2,'Urug‘lar to‘plami':2,'Gaz plitasi':1,'Ratsiya':1,'Konserva qutisi':1,'Qo‘l fonari':1,'Pichoqlar to‘plami':1,'Powerbank':1,'Palatka':1,'Arqon':1},
+fakt:{'Sovuqqon va xotirjam':2,'Yer ostida yashagan':2,'Farzand ko‘rish imkoniyati bor':2,'Sobiq chempion sportchi':1,'Hech qachon yolg‘on gapirmaydi':1,'Ikki tilni mukammal biladi':1,'Bolalarni yaxshi ko‘radi':1,'Sobiq josus':1,'Imtihonlarni a’lo topshirgan':1,'Samolyot boshqara oladi':1,'Juda ko‘p gapiradi':-1,'Sirni saqlay olmaydi':-1,'Uyquda yuradi':-1,'Har kuni 12 soat uxlaydi':-1,'Qo‘shnilar bilan kelisha olmaydi':-1}};
+const D={};for(const k in T)D[k]=Object.keys(T[k]);
+['Duradgor'].forEach(()=>{});
+D.xobbi=D.xobbi.concat(['Shaxmat','Gitara chalish','Rasm chizish','Kitob o‘qish','Mushuk boqish','Dasturlash','Raqs tushish','Kolleksiya yig‘ish']);
+D.fobiya=D.fobiya.concat(['Balandlikdan qo‘rqadi','Imtihondan qo‘rqadi','Mushuklardan qo‘rqadi']);
+D.bagaj=D.bagaj.concat(['Kitoblar to‘plami','Gitara','Qarta o‘yini','Noutbuk','Konspekt daftari','Skripka']);
+D.fakt=D.fakt.concat(['Egizak aka-ukasi bor','Instagramda 100 ming obunachisi bor','Bir marta lotereya yutgan']);
+const B={
+'Generator buzildi':{'Elektrik':3,'Quruvchi-muhandis':2,'Generator':2},
+'Suv tugamoqda':{'Suv filtri':3,'Santexnik':2,'Kimyogar':2,'Ichimlik suvi (100 l)':2},
+'Kasallik tarqaldi':{'Shifokor':3,'Hamshira':2,'Farmatsevt':2,'Jarroh':2,'Tez yordam sumkasi':2,'Dori-darmon qutisi':2},
+'Tajovuzkorlar hujumi':{'Militsioner':3,'Kurash':2,'Pichoqlar to‘plami':1},
+'Oziq-ovqat buzildi':{'Oshpaz':2,'Dehqon':2,'Konserva qutisi':2,'Urug‘lar to‘plami':1},
+'Ruhiy tushkunlik':{'Psixolog':3,'Gitara':2,'Gitara chalish':2,'Hikoya aytish':2},
+'Zombi virusi':{'Militsioner':2,'Shifokor':1},
+'Robotlar qo‘zg‘oloni':{'Dasturchi':2,'Elektrik':1},
+'Kimyoviy falokat':{'Kimyogar':2,'Shifokor':1,'Suv filtri':1},
+'Yangi muzlik davri':{'Generator':2,'Palatka':1},
+'Eski harbiy bunker':{'Shifokor':2,'Jarroh':2},
+'Ekin maydonli bunker':{'Dehqon':2,'Elektrik':2,'Bog‘dorchilik':2},
+'Kutubxonali bunker':{'O‘qituvchi':2,'Dasturchi':1,'Kitoblar to‘plami':2},
+'Katta, lekin oziq-ovqat kam':{'Dehqon':2,'Oshpaz':1,'Konserva qutisi':1,'Ratsiya':1},
+'Kichik va qulay':{'Psixolog':1}};
+const EV=[['Generator buzildi','Elektr o‘chdi. Elektrik va muhandislar juda kerak.'],['Suv tugamoqda','Zaxira suv kamaydi. Suv bilan ishlay oladiganlar qadrlanadi.'],['Kasallik tarqaldi','Bunker ichida kasallik boshlandi. Tibbiyot xodimlari kerak.'],['Tajovuzkorlar hujumi','Tashqaridan hujum bo‘lmoqda. Himoya qila oladiganlar kerak.'],['Oziq-ovqat buzildi','Zaxiraning yarmi yaroqsiz bo‘ldi. Ovqat topa oladiganlar kerak.'],['Ruhiy tushkunlik','Odamlar ruhan tushkunlikka tushdi. Ruhiy yordam kerak.']];
+const ACTS=[['reroll','Yangilash','Bitta kartangni yangisiga almashtirasan.'],['shield','Qalqon','Shu raundda senga berilgan ovozlar hisobga olinmaydi.'],['force','Fosh qilish','Boshqa o‘yinchining yopiq kartasini hammaga ochasan.'],['double','Ikki ovoz','Shu raundda ovozing 2 ta hisoblanadi.']];
 const DIS=[['Yadroviy urush','Tashqarida radiatsiya. Kamida 5 yil chiqib bo‘lmaydi.'],['Zombi virusi','Yer yuzining katta qismi zararlangan. Tashqariga chiqish xavfli.'],['Meteorit zarbasi','Osmon changdan qoraygan. Quyosh yillar davomida ko‘rinmaydi.'],['Yangi muzlik davri','Harorat -60°C ga tushgan. Tashqarida omon qolish mumkin emas.'],['Robotlar qo‘zg‘oloni','Sun’iy intellekt odamlarni ov qilmoqda.'],['Kimyoviy falokat','Havo zaharlangan. Faqat himoyalangan joyda yashash mumkin.']];
 const BUN=[['Katta, lekin oziq-ovqat kam','120 m². Suv bor, oziq-ovqat atigi 1 yilga yetadi.'],['Kichik va qulay','60 m². Dorixona va generator bor, yotoq joylari kam.'],['Eski harbiy bunker','200 m². Qurol-yarog‘ ombori va ratsiya bor, kasalxona yo‘q.'],['Ekin maydonli bunker','90 m². Yer osti issiqxonasi bor, elektr tez-tez o‘chadi.'],['Kutubxonali bunker','150 m². Kitob va kompyuterlar ko‘p, oziq-ovqat o‘rtacha.']];
 const BN=['Alisher','Dilnoza','Jasur','Malika','Sardor','Zarina','Bobur','Nigora','Otabek','Madina','Timur','Sevara'];
@@ -157,12 +211,40 @@ const rnd=n=>Math.floor(Math.random()*n);
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(x){return null}};
 const ready=!/XXXX/.test(FB.databaseURL);
-let db,ref=null,R=null,code=null,err='',PL='',NAME=ls('bk_name')||'',lastScr='',off=0,cyc=0,vb=0;
+const QC=(new URLSearchParams(location.search).get('kod')||'').toUpperCase().slice(0,4);
+let db,ref=null,chRef=null,rxRef=null,R=null,code=null,err='',PL=ls('bk_pl')||'',SEC=ls('bk_sec')==='1',NAME=ls('bk_name')||'',lastScr='',off=0,cyc=0,vb=0,lsec=-1,AU=null,joinTs=0,unread=0,chatOpen=false;
 let pid=ls('bk_pid');if(!pid){pid=Math.random().toString(36).slice(2,10);ls('bk_pid',pid)}
 if(ready){firebase.initializeApp(FB);db=firebase.database();db.ref('.info/serverTimeOffset').on('value',s=>off=s.val()||0)}
 const now=()=>Date.now()+off;
 const TURN=60000;
 function fx(k){const a=$('#app');if(k!==lastScr){lastScr=k;a.classList.add('enter');setTimeout(()=>a.classList.remove('enter'),2000)}}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+
+/* ---- ovozlar ---- */
+let AC=null,SND=ls('bk_snd')==='1';
+function ac(){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(x){}return AC}
+function tone(f,d,ty,v,t0,f2){const c=ac();if(!c)return;const t=c.currentTime+(t0||0),o=c.createOscillator(),g=c.createGain();o.type=ty||'square';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v||.08,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d)}
+function noise(d,v){const c=ac();if(!c)return;const n=Math.floor(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const s=c.createBufferSource(),g=c.createGain();g.gain.value=v||.2;s.buffer=b;s.connect(g);g.connect(c.destination);s.start()}
+const SN={geiger(){noise(.012,.16)},vote(){tone(520,.1,'triangle',.12)},open(){tone(660,.1,'sine',.1);tone(990,.14,'sine',.1,.09)},beep(){tone(880,.1,'square',.06)},end(){tone(440,.5,'sawtooth',.1,0,220)},thud(){tone(90,.4,'sine',.6,0,30);noise(.12,.3)},siren(){tone(600,.5,'sawtooth',.07,0,1000);tone(1000,.5,'sawtooth',.07,.5,600)},msg(){tone(740,.06,'sine',.06)}};
+const snd=n=>{if(SND&&SN[n])SN[n]()};
+function sndLabel(){$('#snb').textContent='♪ Ovoz: '+(SND?'yoqiq':'o‘chiq')}
+sndLabel();
+setInterval(()=>{if(SND&&R&&R.phase==='play'&&Math.random()<.3)snd('geiger')},180);
+
+/* ---- hisob-kitob ---- */
+function sc(k,v,r){
+  let s=0;
+  if(k==='yosh'){const a=parseInt(v);s=a<=35?2:a<=50?1:a<=60?0:-2}
+  else s=(T[k]&&T[k][v]!=null)?T[k][v]:(k==='kasb'?2:0);
+  [r.dis&&r.dis[0],r.bun&&r.bun[0],r.ev!=null&&EV[r.ev]?EV[r.ev][0]:null].forEach(b=>{if(b&&B[b]&&B[b][v])s+=B[b][v]});
+  return s;
+}
+function pscore(p,r,onlyOpen){let s=0,n=0;K.forEach(([k])=>{if(onlyOpen&&!(p.open&&p.open[k]))return;s+=sc(k,p.c[k],r);n++});return{s,n}}
+function surv(){
+  const al=alive().map(i=>R.players[i]).filter(p=>p.c);if(!al.length)return 0;
+  let s=0;al.forEach(p=>{s+=pscore(p,R,false).s});
+  return Math.max(3,Math.min(98,Math.round(((s/al.length)+3)/16*100)));
+}
 
 setInterval(()=>{
   const b=$('#tbar');
@@ -172,18 +254,38 @@ setInterval(()=>{
   $('#tbt').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
   b.classList.toggle('hot',s<=10);
   $('#tbp').style.width=Math.max(0,Math.min(100,ms/(TURN/100)))+'%';
-  if(ms<=0&&vb!==R.tEnd){vb=R.tEnd;try{navigator.vibrate&&navigator.vibrate(300)}catch(x){}}
+  if(s!==lsec){lsec=s;if(s<=10&&s>0)snd('beep')}
+  if(ms<=0&&vb!==R.tEnd){vb=R.tEnd;snd('end');try{navigator.vibrate&&navigator.vibrate(300)}catch(x){}}
   if(ms<=0&&R.host===pid&&cyc!==R.tEnd){cyc=R.tEnd;const te=R.tEnd;setTimeout(()=>{if(R&&R.phase==='play'&&R.tEnd===te)ref.update({tEnd:now()+TURN})},2500)}
 },250);
 
+/* ---- chat ---- */
+function addMsg(m){const d=document.createElement('div');const b=document.createElement('b');b.textContent=m.n;d.appendChild(b);d.appendChild(document.createTextNode(': '+m.t));const c=$('#cm');c.appendChild(d);c.scrollTop=c.scrollHeight}
+function badge(){const n=$('#chn');n.style.display=unread?'block':'none';n.textContent=unread}
+function myName(){return(R&&R.players&&R.players[pid]&&R.players[pid].n)||NAME||'Tomoshabin'}
+function say(){const i=$('#ci'),t=i.value.trim();if(!t||!ref)return;ref.child('chat').push({n:myName(),t,u:pid,ts:now()});i.value=''}
+function floatEmo(m){const d=document.createElement('div');d.className='fl';d.style.left=(8+rnd(78))+'%';d.textContent=m.e;const s=document.createElement('small');s.textContent=m.n;d.appendChild(s);document.body.appendChild(d);setTimeout(()=>d.remove(),2700)}
+$('#ci').addEventListener('keydown',e=>{if(e.key==='Enter')say()});
+
 function listen(c){
-  code=c;ref=db.ref('rooms/'+c);ls('bk_code',c);
-  ref.on('value',s=>{R=s.val();
+  code=c;ref=db.ref('rooms/'+c);ls('bk_code',c);joinTs=now();
+  document.body.classList.add('inroom');
+  chRef=ref.child('chat').limitToLast(40);
+  chRef.on('child_added',s=>{const m=s.val();addMsg(m);if(m.ts>joinTs&&m.u!==pid){snd('msg');if(!chatOpen){unread++;badge()}}});
+  rxRef=ref.child('rx').limitToLast(5);
+  rxRef.on('child_added',s=>{const m=s.val();if(m.ts>joinTs)floatEmo(m)});
+  ref.on('value',s=>{const old=R;R=s.val();
     if(!R){leave();err='Xona topilmadi yoki o‘chirilgan.';render();return}
     if(R.phase==='lobby'&&!(R.players&&R.players[pid])){leave();err='Xost sizni xonadan chiqardi.';render();return}
+    if(old){
+      if(old.phase!=='play'&&R.phase==='play')snd('siren');
+      const oc=x=>Object.values(x.players||{}).filter(p=>p.out).length;
+      if(oc(R)>oc(old))snd('thud');
+      if(old.round!==R.round)AU=null;
+    }
     render()});
 }
-function leave(){if(ref)ref.off();ref=null;R=null;code=null;ls('bk_code',null)}
+function leave(){if(ref)ref.off();if(chRef)chRef.off();if(rxRef)rxRef.off();ref=null;chRef=null;rxRef=null;R=null;code=null;AU=null;ls('bk_code',null);$('#cm').innerHTML='';$('#chat').classList.remove('open');chatOpen=false;unread=0;badge();document.body.classList.remove('inroom')}
 async function create(){
   const n=$('#nm').value.trim();if(!n){err='Ismingizni yozing.';return render()}
   NAME=n;ls('bk_name',n);
@@ -198,8 +300,7 @@ async function join(){
   NAME=n;ls('bk_name',n);
   const s=await db.ref('rooms/'+c).get();const r=s.val();
   if(!r){err='Bunday xona yo‘q.';return render()}
-  if(r.phase!=='lobby'&&!(r.players&&r.players[pid])){err='O‘yin allaqachon boshlangan.';return render()}
-  if(!(r.players&&r.players[pid]))await db.ref('rooms/'+c+'/players/'+pid).set({n});
+  if(r.phase==='lobby'&&!(r.players&&r.players[pid]))await db.ref('rooms/'+c+'/players/'+pid).set({n});
   err='';listen(c);
 }
 const botId=()=>'bot_'+Math.random().toString(36).slice(2,8);
@@ -215,19 +316,24 @@ function startGame(){
   ids.forEach((id,i)=>{const c={};for(const k in D)c[k]=pools[k][i%pools[k].length];
     c.yosh=(18+rnd(58))+' yosh, '+(rnd(2)?'erkak':'ayol');
     const open={};K.forEach(([k])=>open[k]=false);
-    players[id]={n:pn[id].n,c,open,out:false};if(pn[id].bot)players[id].bot=true});
-  err='';ref.update({phase:'play',places:pl,dis:DIS[rnd(DIS.length)],bun:BUN[rnd(BUN.length)],round:1,msg:'',votes:null,tEnd:now()+TURN,players});
+    players[id]={n:pn[id].n,c,open,out:false,act:{t:ACTS[rnd(ACTS.length)][0],u:false}};if(pn[id].bot)players[id].bot=true});
+  err='';ref.update({phase:'play',places:pl,dis:DIS[rnd(DIS.length)],bun:BUN[rnd(BUN.length)],round:1,msg:'',votes:null,sh:null,dbl:null,ev:null,log:null,reveal:false,secret:SEC,tEnd:now()+TURN,players});
 }
 const alive=()=>Object.keys(R.players).filter(i=>!R.players[i].out);
-function elim(t){
-  const u={};u['players/'+t+'/out']=true;K.forEach(([k])=>u['players/'+t+'/open/'+k]=true);
-  u.votes=null;u.round=R.round+1;u.msg='';u.tEnd=now()+TURN;
-  if(alive().length-1<=R.places)u.phase='over';
-  ref.update(u);
-}
 function counts(){
-  const c={};const al=new Set(alive());
-  Object.entries(R.votes||{}).forEach(([v,t])=>{if(al.has(v)&&al.has(t))c[t]=(c[t]||0)+1});return c;
+  const c={},al=new Set(alive());
+  Object.entries(R.votes||{}).forEach(([v,t])=>{if(!al.has(v)||!al.has(t))return;if(R.sh&&R.sh[t]===R.round)return;c[t]=(c[t]||0)+((R.dbl&&R.dbl[v]===R.round)?2:1)});
+  return c;
+}
+function elim(t){
+  const c=counts(),p=R.players[t],u={};
+  u['players/'+t+'/out']=true;K.forEach(([k])=>u['players/'+t+'/open/'+k]=true);
+  const ev=rnd(EV.length);
+  u.votes=null;u.sh=null;u.dbl=null;u.reveal=false;u.round=R.round+1;u.msg='';u.tEnd=now()+TURN;u.ev=ev;
+  if(alive().length-1<=R.places)u.phase='over';
+  u['log/'+ref.child('log').push().key]={t:'Raund '+R.round+': '+p.n+' ('+p.c.kasb+') chetlatildi, '+(c[t]||0)+' ovoz.',ts:now()};
+  u['log/'+ref.child('log').push().key]={t:'Voqea: '+EV[ev][0],ts:now()+1};
+  ref.update(u);
 }
 function auto(){
   const c=counts(),vals=Object.values(c);
@@ -235,6 +341,16 @@ function auto(){
   const mx=Math.max(...vals),top=Object.keys(c).filter(i=>c[i]===mx);
   if(top.length>1){ref.update({msg:'Teng ovoz: '+top.map(i=>R.players[i].n).join(', ')+'. Qayta ovoz bering yoki bittasini o‘zingiz tanlab chetlating.'});return}
   elim(top[0]);
+}
+function useAct(tg,k){
+  const p=R.players[pid],t=p.act.t,u={};u['players/'+pid+'/act/u']=true;
+  let msg=p.n+' harakat kartasini ishlatdi: ';
+  if(t==='shield'){u['sh/'+pid]=R.round;msg+='Qalqon'}
+  if(t==='double'){u['dbl/'+pid]=R.round;msg+='Ikki ovoz'}
+  if(t==='reroll'){u['players/'+pid+'/c/'+k]=k==='yosh'?(18+rnd(58))+' yosh, '+(rnd(2)?'erkak':'ayol'):D[k][rnd(D[k].length)];msg+='Yangilash ('+KL[k]+')'}
+  if(t==='force'){u['players/'+tg+'/open/'+k]=true;msg+='Fosh qilish. '+R.players[tg].n+' ning ‘'+KL[k]+'’ kartasi ochildi'}
+  u['log/'+ref.child('log').push().key]={t:msg,ts:now()};
+  AU=null;ref.update(u);snd('open');
 }
 const done=new Set();
 function botTick(){
@@ -249,23 +365,46 @@ function botTick(){
     if(!done.has(vk)){done.add(vk);setTimeout(()=>{
       if(!R||R.phase!=='play'||R.round!==rd||(R.players[id]&&R.players[id].out))return;
       const t=alive().filter(x=>x!==id);if(!t.length)return;
-      ref.child('votes/'+id).set(t[rnd(t.length)])},9000+rnd(8000))}
+      const arr=t.map(x=>{const o=pscore(R.players[x],R,true);return[x,(o.n?o.s/o.n:1.5)+Math.random()*2.2]}).sort((a,b)=>a[1]-b[1]);
+      const tg=arr[0][0],tp=R.players[tg];
+      ref.child('votes/'+id).set(tg);
+      const worst=K.filter(([k])=>tp.open&&tp.open[k]).map(([k,l])=>[l,tp.c[k],sc(k,tp.c[k],R)]).sort((a,b)=>a[2]-b[2])[0];
+      const why=worst?'Men '+tp.n+' ga ovoz berdim: '+worst[0]+' ('+worst[1]+') bunkerga kam foyda keltiradi.':'Men '+tp.n+' ga ovoz berdim: u hali hech narsa ochmadi, shubhali.';
+      ref.child('chat').push({n:R.players[id].n,t:why,u:id,ts:now()});
+    },9000+rnd(8000))}
   });
 }
-function card(id,p,cnt,n){
+function card(id,p,cnt,n,rev){
   const me=id===pid,rows=K.map(([k,l])=>`<div class='f'><b>${l}</b><i>${p.open&&p.open[k]?'<span class=op>'+esc(p.c[k])+'</span>':'<span class=bar></span>'}</i></div>`).join('');
   let ctl='';
   if(!p.out&&R.phase==='play'){
     const mine=R.votes&&R.votes[pid]===id,iAm=R.players[pid]&&!R.players[pid].out;
-    ctl=`<div class='cf'><span>Ovozlar: <b>${cnt[id]||0}</b></span>`+(iAm&&!me?`<button class='sm ${mine?'sel':''}' data-a='vote' data-i='${id}'>${mine?'Ovoz berildi':'Ovoz berish'}</button>`:'')+(R.host===pid?`<button class='sm rust' data-a='out' data-i='${id}'>Chetlatish</button>`:'')+`</div>`;
+    const sh=R.sh&&R.sh[id]===R.round?' <span class=shd>QALQON</span>':'';
+    ctl=`<div class='cf'><span>Ovozlar: <b>${rev?(cnt[id]||0):'?'}</b>${sh}</span>`+(iAm&&!me?`<button class='sm ${mine?'sel':''}' data-a='vote' data-i='${id}'>${mine?'Ovoz berildi':'Ovoz berish'}</button>`:'')+(R.host===pid?`<button class='sm rust' data-a='out' data-i='${id}'>Chetlatish</button>`:'')+`</div>`;
   }
   return `<div class='card${p.out?' out':''}${me?' me':''}' style='--i:${n}'><h3>${esc(p.n)}${me?' (sen)':''}</h3>${rows}${p.out?'<div class=stamp>CHETLATILDI</div>':''}${ctl}</div>`;
+}
+function actUI(p){
+  if(!p.act)return'';
+  const d=ACTS.find(x=>x[0]===p.act.t);
+  if(p.act.u)return `<p class='sub' style='margin-top:12px'>Harakat kartasi (${d[1]}): ishlatilgan.</p>`;
+  if(R.phase!=='play')return'';
+  let body='';
+  if(!AU)body=`<div class='row'><button class='sm' data-a='au'>Ishlatish</button></div>`;
+  else if(AU.t==='reroll'||(AU.t==='force'&&AU.tg)){
+    const tg=AU.t==='force'?R.players[AU.tg]:p;
+    const ks=K.filter(([k])=>AU.t==='reroll'||!(tg.open&&tg.open[k]));
+    body=`<p class='sub' style='margin-top:6px'>${AU.t==='reroll'?'Qaysi kartani almashtirasan?':esc(tg.n)+': qaysi kartani ochasan?'}</p><div class='row'>`+ks.map(([k,l])=>`<button class='sm ghost' data-a='auk' data-k='${k}'>${l}</button>`).join('')+`<button class='sm' data-a='aux'>Bekor</button></div>`;
+  } else if(AU.t==='force'){
+    body=`<p class='sub' style='margin-top:6px'>Kimning kartasini ochasan?</p><div class='row'>`+alive().filter(i=>i!==pid&&R.players[i].c).map(i=>`<button class='sm ghost' data-a='aup' data-i='${i}'>${esc(R.players[i].n)}</button>`).join('')+`<button class='sm' data-a='aux'>Bekor</button></div>`;
+  }
+  return `<div class='act'><b>Harakat kartasi: ${d[1]}</b><p class='sub'>${d[2]}</p>${body}</div>`;
 }
 function myCard(){
   const p=R.players[pid];if(!p||!p.c)return'';
   const hint=K[Math.min(R.round-1,K.length-1)][1];
   const rows=K.map(([k,l])=>`<div class='f'><b>${l}</b><i><span class=op>${esc(p.c[k])}</span></i>${p.open[k]?'<span class=sub style=color:#5a5846>ochiq</span>':`<button class='sm' data-a='open' data-k='${k}'>Ochish</button>`}</div>`).join('');
-  return `<div class='panel'><h2 class='cur'>Sening maxfiy kartalaring</h2><p class='sub'>Faqat sen ko‘rasan. “Ochish” bosilsa, karta hammaga ko‘rinadi. Bu raundda tavsiya: <b>${hint}</b>.</p><div class='card' style='margin-top:12px'>${rows}</div></div>`;
+  return `<div class='panel'><h2 class='cur'>Sening maxfiy kartalaring</h2><p class='sub'>Faqat sen ko‘rasan. “Ochish” bosilsa, karta hammaga ko‘rinadi. Bu raundda tavsiya: <b>${hint}</b>.</p><div class='card' style='margin-top:12px'>${rows}</div>${actUI(p)}</div>`;
 }
 function render(){
   const a=$('#app'),E=err?`<p class='msg'>${esc(err)}</p>`:'';
@@ -273,43 +412,65 @@ function render(){
   if(!code||!R){a.innerHTML=`<div class='panel'><h2 class='cur'>Onlayn o‘yin</h2><p class='sub'>Har kim o‘z telefonidan kiradi va faqat o‘z kartalarini ko‘radi.</p>${E}
   <label for='nm'>Ismingiz</label><input id='nm' maxlength='20' value='${esc(NAME)}'>
   <div class='row' style='margin-top:14px'><button data-a='create'>Yangi xona yaratish</button></div></div>
-  <div class='panel'><h2>Xonaga qo‘shilish</h2><label for='cd'>Xona kodi (4 harf)</label><input id='cd' maxlength='4' autocapitalize='characters'><div class='row' style='margin-top:14px'><button data-a='join'>Qo‘shilish</button></div></div>`;fx('home');return}
+  <div class='panel'><h2>Xonaga qo‘shilish</h2><label for='cd'>Xona kodi (4 harf)</label><input id='cd' maxlength='4' autocapitalize='characters' value='${esc(QC)}'><p class='sub' style='margin-top:6px'>O‘yin boshlangan bo‘lsa, tomoshabin sifatida kirasan.</p><div class='row' style='margin-top:14px'><button data-a='join'>Qo‘shilish</button></div></div>`;fx('home');return}
   const ids=Object.keys(R.players||{}),host=R.host===pid;
   if(R.phase==='lobby'){
-    a.innerHTML=`<div class='panel'><h2>Xona kodi</h2><div class='code'>${esc(code)}</div><p class='sub'>Kursdoshlarga shu kodni ayting.</p></div>
+    a.innerHTML=`<div class='panel'><h2>Xona kodi</h2><div class='code'>${esc(code)}</div><div class='row' style='margin-top:8px'><button class='sm' data-a='share'>Ulashish</button><button class='sm ghost' data-a='copy'>Havolani nusxalash</button></div></div>
     <div class='panel'><h2>O‘yinchilar (${ids.length})</h2>${ids.map((i,n)=>`<div class='prow' style='--i:${n}'><span>${esc(R.players[i].n)}${i===R.host?' (xost)':''}${i===pid?' (sen)':''}</span>${host&&i!==pid?`<button class='sm ghost' data-a='rm' data-i='${i}'>Olib tashlash</button>`:''}</div>`).join('')}${E}
-    ${host?`<p class='sub' style='margin-top:10px'>Odam yetmasa, botlar qo‘shiladi. 4 tadan kam bo‘lsa, boshlaganda o‘zi to‘ldiriladi.</p><div class='row' style='margin-top:10px'><button class='ghost' data-a='addbot'>+ Bot qo‘shish</button></div><label for='pl'>Bunkerdagi joylar soni (bo‘sh qolsa, yarmi)</label><input id='pl' type='number' min='1' value='${esc(PL)}'><div class='row' style='margin-top:14px'><button data-a='start'>O‘yinni boshlash</button></div>`:`<p class='sub cur' style='margin-top:10px'>Xost o‘yinni boshlashini kuting</p>`}
+    ${host?`<p class='sub' style='margin-top:10px'>Odam yetmasa, botlar qo‘shiladi. 4 tadan kam bo‘lsa, boshlaganda o‘zi to‘ldiriladi.</p><div class='row' style='margin-top:10px'><button class='ghost' data-a='addbot'>+ Bot qo‘shish</button><button class='${SEC?'on':'ghost'}' data-a='sec'>Yashirin ovoz: ${SEC?'yoqilgan':'o‘chiq'}</button></div><label for='pl'>Bunkerdagi joylar soni (bo‘sh qolsa, yarmi)</label><input id='pl' type='number' min='1' value='${esc(PL)}'><div class='row' style='margin-top:14px'><button data-a='start'>O‘yinni boshlash</button></div>`:`<p class='sub cur' style='margin-top:10px'>Xost o‘yinni boshlashini kuting</p>`}
     <div class='row' style='margin-top:14px'><button class='ghost sm' data-a='leave'>Chiqish</button></div></div>`;
-    const pl=$('#pl');if(pl)pl.oninput=()=>PL=pl.value;fx('lobby');return;
+    const pl=$('#pl');if(pl)pl.oninput=()=>{PL=pl.value;ls('bk_pl',PL)};fx('lobby');return;
   }
-  const al=alive(),cnt=counts();
+  const al=alive(),cnt=counts(),pc=surv();
+  const nv=al.filter(i=>R.votes&&R.votes[i]).length,rev=!R.secret||R.reveal||nv===al.length;
+  const evp=R.ev!=null&&EV[R.ev]?`<div class='panel ev'><h2>Voqea: ${esc(EV[R.ev][0])}</h2><p>${esc(EV[R.ev][1])}</p></div>`:'';
+  const svp=`<div class='panel'><h2>Bunker omon qolish ehtimoli: ${pc}%</h2><div class='sv ${pc<35?'lo':pc<65?'mid':'hi'}'><div style='width:${pc}%'></div></div><p class='sub' style='margin-top:6px'>Jamoa kartalari, falokat, bunker va voqeaga qarab hisoblanadi.</p></div>`;
+  const lg=Object.values(R.log||{}).sort((x,y)=>y.ts-x.ts).slice(0,10);
+  const lgp=lg.length?`<div class='panel'><h2>Voqealar tarixi</h2>${lg.map(x=>`<div class='lg'>${esc(x.t)}</div>`).join('')}</div>`:'';
+  const mp=R.players[pid];
   a.innerHTML=`<div class='panel alert'><h2 class='cur'>⚠ ${esc(R.dis[0])}</h2><p>${esc(R.dis[1])}</p><h2 style='margin-top:12px;color:var(--amber)'>Bunker: ${esc(R.bun[0])}</h2><p>${esc(R.bun[1])}</p></div>
+  ${evp}
   <div class='status'><span>Xona ${esc(code)}</span><span>Raund ${R.round}</span><span>Joylar: ${R.places}</span><span>Qolganlar: ${al.length}</span></div>
-  ${R.phase==='over'?`<div class='panel ok'><h2>Bunker yopildi</h2><p>Bunkerga kirganlar: <b>${al.map(i=>esc(R.players[i].n)).join(', ')}</b></p>${host?'<button data-a=again>Yangi o‘yin (lobbiga qaytish)</button>':''}</div>`:
-  `<div class='panel'>${host?'<div class=row><button data-a=auto>Ko‘p ovoz olganni chetlatish</button><button class=ghost data-a=nxt>Keyingi gapiruvchi</button></div>':''}<p class='sub' style='margin-top:${host?10:0}px'>Taymer o‘zi yuradi: har kimga 1 daqiqa. Gapirgach, o‘z telefoningdan ovoz ber. Botlar o‘zi karta ochadi va ovoz beradi. ${host?'Chetlatishni xost bosadi.':''}</p>${R.msg?`<p class='msg'>${esc(R.msg)}</p>`:''}</div>`}
-  ${R.players[pid]&&R.players[pid].out?'<div class=panel><p style=margin:0>Sen chetlatilding. Tomosha qilishda davom et.</p></div>':myCard()}
-  <div class='grid'>${ids.map((i,n)=>card(i,R.players[i],cnt,n)).join('')}</div>
+  ${svp}
+  ${R.phase==='over'?`<div class='panel ok'><h2>Bunker yopildi</h2><p>Bunkerga kirganlar: <b>${al.map(i=>esc(R.players[i].n)).join(', ')}</b></p><p>${pc>=60?'Bunker omon qoldi! Jamoa kuchli.':'Bunkerdagilar uzoq yashay olmaydi...'}</p>${host?'<button data-a=again>Yangi o‘yin (lobbiga qaytish)</button>':''}</div>`:
+  `<div class='panel'>${host?`<div class=row><button data-a=auto>Ko‘p ovoz olganni chetlatish</button><button class=ghost data-a=nxt>Keyingi gapiruvchi</button>${R.secret&&!rev?'<button class=ghost data-a=rvl>Ovozlarni ochish</button>':''}</div>`:''}<p class='sub' style='margin-top:${host?10:0}px'>Taymer o‘zi yuradi: har kimga 1 daqiqa. Ovoz berganlar: ${nv}/${al.length}${R.secret?' (yashirin ovoz'+(rev?', ochildi':'')+')':''}. Botlar o‘zi karta ochadi va ovoz beradi. ${host?'Chetlatishni xost bosadi.':''}</p>${R.msg?`<p class='msg'>${esc(R.msg)}</p>`:''}</div>`}
+  ${!mp?'<div class=panel><p style=margin:0>Tomoshabin rejimi: o‘yinni kuzatasan va chatda yoza olasan.</p></div>':mp.out?'<div class=panel><p style=margin:0>Sen chetlatilding. Tomosha qilishda davom et.</p></div>':myCard()}
+  <div class='grid'>${ids.map((i,n)=>card(i,R.players[i],cnt,n,rev)).join('')}</div>
+  ${lgp}
   <div class='row' style='margin-top:22px'><button class='ghost sm' data-a='leave'>Xonadan chiqish</button></div>`;
   fx(R.phase+R.round);botTick();
 }
+function link(){return location.origin+location.pathname+'?kod='+code}
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
   const a=b.dataset.a,i=b.dataset.i;
-  if(a==='create')create();
+  if(a==='snd'){SND=!SND;ls('bk_snd',SND?'1':'0');ac();sndLabel();snd('open')}
+  else if(a==='chat'){chatOpen=!chatOpen;$('#chat').classList.toggle('open',chatOpen);if(chatOpen){unread=0;badge();$('#ci').focus()}}
+  else if(a==='say')say();
+  else if(a==='rx'){if(ref)ref.child('rx').push({e:b.dataset.e,n:myName(),ts:now()})}
+  else if(a==='create')create();
   else if(a==='join')join();
   else if(a==='start')startGame();
+  else if(a==='sec'){SEC=!SEC;ls('bk_sec',SEC?'1':'0');render()}
+  else if(a==='share'){const u=link(),t='Bunker o‘yiniga qo‘shil! Kod: '+code;if(navigator.share)navigator.share({title:'Bunker',text:t,url:u}).catch(()=>{});else window.open('https://t.me/share/url?url='+encodeURIComponent(u)+'&text='+encodeURIComponent(t),'_blank')}
+  else if(a==='copy'){try{navigator.clipboard.writeText(link()).then(()=>toast('Havola nusxalandi'))}catch(x){toast(link())}}
   else if(a==='addbot')addBot();
   else if(a==='rm'){const p=R.players[i];if(p&&(p.bot||confirm(p.n+' xonadan chiqarilsinmi?')))ref.child('players/'+i).remove()}
   else if(a==='leave'){if(confirm('Xonadan chiqasizmi?')){leave();render()}}
-  else if(a==='open')ref.child('players/'+pid+'/open/'+b.dataset.k).set(true);
-  else if(a==='vote'){const r=ref.child('votes/'+pid);(R.votes&&R.votes[pid]===i)?r.remove():r.set(i)}
+  else if(a==='open'){ref.child('players/'+pid+'/open/'+b.dataset.k).set(true);snd('open')}
+  else if(a==='vote'){const r=ref.child('votes/'+pid);(R.votes&&R.votes[pid]===i)?r.remove():r.set(i);snd('vote')}
   else if(a==='out'){if(confirm(R.players[i].n+' chetlatilsinmi?'))elim(i)}
   else if(a==='auto')auto();
   else if(a==='nxt')ref.update({tEnd:now()+TURN});
+  else if(a==='rvl')ref.update({reveal:true});
+  else if(a==='au'){const p=R.players[pid];if(!p||!p.act||p.act.u)return;AU={t:p.act.t};if(AU.t==='shield'||AU.t==='double')useAct();else render()}
+  else if(a==='aup'){AU.tg=i;render()}
+  else if(a==='auk'){if(!AU)return;useAct(AU.tg,b.dataset.k)}
+  else if(a==='aux'){AU=null;render()}
   else if(a==='again'){const p={};Object.keys(R.players).forEach(k=>p[k]=R.players[k].bot?{n:R.players[k].n,bot:true}:{n:R.players[k].n});ref.set({host:R.host,phase:'lobby',round:1,players:p,t:Date.now()})}
 });
-const sc=ls('bk_code');
-if(ready&&sc){db.ref('rooms/'+sc+'/players/'+pid).get().then(s=>{if(s.exists())listen(sc);else{ls('bk_code',null);render()}}).catch(render)}else render();
+const sc0=ls('bk_code');
+if(ready&&sc0){db.ref('rooms/'+sc0).get().then(s=>{if(s.exists())listen(sc0);else{ls('bk_code',null);render()}}).catch(render)}else render();
 </script>
 </body>
 </html>
